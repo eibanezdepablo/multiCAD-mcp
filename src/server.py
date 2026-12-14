@@ -105,9 +105,11 @@ if __name__ == "__main__":
         if use_stdio:
             logger.info("Starting multiCAD-MCP server in stdio mode...")
 
-            # Start dashboard in background
-            web_thread = threading.Thread(target=run_dashboard, daemon=True)
-            web_thread.start()
+            # Start dashboard in background (optional; off avoids port 8888
+            # clashes when several clients run their own server instance)
+            if config.dashboard.enabled:
+                web_thread = threading.Thread(target=run_dashboard, daemon=True)
+                web_thread.start()
 
             # Run MCP stdio
             mcp.run(transport="stdio")

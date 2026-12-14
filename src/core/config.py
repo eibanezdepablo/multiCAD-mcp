@@ -35,6 +35,7 @@ class DashboardConfig:
 
     port: int
     host: str = "127.0.0.1"
+    enabled: bool = True
 
 
 @dataclass
@@ -174,6 +175,7 @@ class ConfigManager:
             dashboard = DashboardConfig(
                 port=int(dash_dict.get("port", 8888)),
                 host=dash_dict.get("host", "127.0.0.1"),
+                enabled=bool(dash_dict.get("enabled", True)),
             )
 
             return ServerConfig(

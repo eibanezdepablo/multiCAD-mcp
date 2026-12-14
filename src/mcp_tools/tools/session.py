@@ -28,6 +28,13 @@ logger = logging.getLogger(__name__)
 def _refresh_cache_safe():
     """Refresh dashboard cache, ignoring errors if dashboard not loaded."""
     try:
+        from core import get_config
+
+        # Skip the expensive whole-drawing scan when the dashboard is off:
+        # on large drawings it takes minutes and makes MCP calls time out.
+        if not get_config().dashboard.enabled:
+            return
+
         from web.api import refresh_dashboard_cache
 
         refresh_dashboard_cache()
